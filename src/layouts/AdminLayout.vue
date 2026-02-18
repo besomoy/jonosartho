@@ -9,12 +9,12 @@
         <header class="flex items-center justify-between rounded-3xl border border-gray-100 bg-white px-4 py-3 shadow-sm">
           <div class="flex items-center gap-2">
             <button class="rounded-xl p-2 hover:bg-gray-100 lg:hidden" @click="drawerOpen = !drawerOpen">☰</button>
-            <p class="text-sm font-semibold text-gray-700">সুপার অ্যাডমিন প্যানেল</p>
+            <p class="text-sm font-semibold text-gray-700">Super Admin Panel</p>
           </div>
           <div class="flex items-center gap-3">
             <span class="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-600">🔔</span>
             <span class="text-sm text-gray-700">{{ auth.name }}</span>
-            <AppButton size="sm" variant="outline" @click="logout">লগআউট</AppButton>
+            <AppButton size="sm" variant="outline" @click="logout">Logout</AppButton>
           </div>
         </header>
 
@@ -41,15 +41,15 @@ const router = useRouter()
 const drawerOpen = ref(false)
 
 const sidebarItems = [
-  { label: 'ড্যাশবোর্ড', to: '/admin/dashboard', icon: '📊' },
-  { label: 'পোস্ট পর্যালোচনা', to: '/admin/posts/review', icon: '📝' },
-  { label: 'সকল পোস্ট', to: '/admin/posts', icon: '📚' },
-  { label: 'ক্যাটাগরি ব্যবস্থাপনা', to: '/admin/categories', icon: '🏷️' },
-  { label: 'সংসদীয় আসন', to: '/admin/seats', icon: '🗺️' },
-  { label: 'রাজনৈতিক দল', to: '/admin/parties', icon: '🏛️' },
-  { label: 'ব্যবহারকারী', to: '/admin/users', icon: '👥' },
-  { label: 'কম্পোনেন্ট লাইব্রেরি', to: '/admin/components', icon: '🧩' },
-  { label: 'লগআউট', to: '', icon: '🚪', action: 'logout' },
+  { label: 'Dashboard', to: '/admin/dashboard', icon: '📊' },
+  { label: 'Post Review', to: '/admin/posts/review', icon: '📝' },
+  { label: 'All Posts', to: '/admin/posts', icon: '📚' },
+  { label: 'Category Management', to: '/admin/categories', icon: '🏷️' },
+  { label: 'Parliament Seats', to: '/admin/seats', icon: '🗺️' },
+  { label: 'Political Parties', to: '/admin/parties', icon: '🏛️' },
+  { label: 'Users', to: '/admin/users', icon: '👥' },
+  { label: 'Component Library', to: '/admin/components', icon: '🧩' },
+  { label: 'Logout', to: '', icon: '🚪', action: 'logout' },
 ]
 
 const logout = () => {

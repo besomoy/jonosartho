@@ -29,7 +29,7 @@ interface Props {
 
 withDefaults(defineProps<Props>(), {
   label: '',
-  placeholder: 'নির্বাচন করুন',
+  placeholder: 'Select an option',
 })
 
 defineEmits<{

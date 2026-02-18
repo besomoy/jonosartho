@@ -6,10 +6,10 @@
       </template>
       <template #right>
         <RouterLink v-if="!auth.isLoggedIn" to="/login">
-          <AppButton variant="outline" size="sm">লগইন</AppButton>
+          <AppButton variant="outline" size="sm">Login</AppButton>
         </RouterLink>
         <RouterLink to="/submit">
-          <AppButton size="sm">অভিযোগ দিন</AppButton>
+          <AppButton size="sm">Submit Report</AppButton>
         </RouterLink>
         <AppAvatar v-if="auth.isLoggedIn" :name="auth.name" size="sm" />
       </template>
@@ -17,9 +17,9 @@
 
     <div v-if="mobileOpen" class="border-b border-gray-100 bg-white px-4 py-3 md:hidden">
       <div class="flex flex-col gap-2">
-        <RouterLink to="/" class="rounded-xl px-3 py-2 text-sm text-gray-700 hover:bg-gray-100">হোম</RouterLink>
-        <RouterLink to="/submit" class="rounded-xl px-3 py-2 text-sm text-gray-700 hover:bg-gray-100">অভিযোগ দিন</RouterLink>
-        <RouterLink to="/search" class="rounded-xl px-3 py-2 text-sm text-gray-700 hover:bg-gray-100">অনুসন্ধান</RouterLink>
+        <RouterLink to="/" class="rounded-xl px-3 py-2 text-sm text-gray-700 hover:bg-gray-100">Home</RouterLink>
+        <RouterLink to="/submit" class="rounded-xl px-3 py-2 text-sm text-gray-700 hover:bg-gray-100">Submit Report</RouterLink>
+        <RouterLink to="/search" class="rounded-xl px-3 py-2 text-sm text-gray-700 hover:bg-gray-100">Search</RouterLink>
       </div>
     </div>
 

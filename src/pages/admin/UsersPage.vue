@@ -1,6 +1,6 @@
 ﻿<template>
   <AppCard>
-    <h1 class="mb-4 text-xl font-semibold text-gray-900">ব্যবহারকারী</h1>
+    <h1 class="mb-4 text-xl font-semibold text-gray-900">Users</h1>
 
     <AppTable :columns="columns" :rows="rows">
       <template #cell-name="{ row }">
@@ -27,18 +27,18 @@ import AppTable from '../../components/ui/AppTable.vue'
 import { mockUsers } from '../../data/mockData'
 
 const columns = [
-  { key: 'name', label: 'নাম' },
-  { key: 'email', label: 'ইমেইল' },
-  { key: 'joinDate', label: 'যোগদানের তারিখ' },
-  { key: 'totalPosts', label: 'মোট পোস্ট' },
-  { key: 'status', label: 'স্ট্যাটাস' },
-  { key: 'role', label: 'রোল' },
+  { key: 'name', label: 'Name' },
+  { key: 'email', label: 'Email' },
+  { key: 'joinDate', label: 'Join Date' },
+  { key: 'totalPosts', label: 'Total Posts' },
+  { key: 'status', label: 'Status' },
+  { key: 'role', label: 'Role' },
 ]
 
 const rows = mockUsers
 
 const formatDate = (value: string) =>
-  new Date(value).toLocaleDateString('bn-BD', {
+  new Date(value).toLocaleDateString('en-US', {
     dateStyle: 'medium',
   })
 </script>

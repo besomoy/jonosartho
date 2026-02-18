@@ -1,20 +1,5 @@
 ﻿<template>
   <div class="space-y-6">
-    <section class="rounded-3xl border border-gray-100 bg-white p-8 shadow-sm">
-      <h1 class="text-3xl font-bold text-gray-900 md:text-4xl">দুর্নীতি প্রতিরোধে আপনার কণ্ঠস্বর</h1>
-      <p class="mt-3 max-w-3xl text-gray-600">
-        জনস্বার্থ প্ল্যাটফর্মে আপনি নিরাপদে সামাজিক সমস্যা, দুর্নীতি ও অনিয়ম সম্পর্কে অভিযোগ জানাতে পারেন।
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <RouterLink to="/submit">
-          <AppButton size="lg">অভিযোগ দিন</AppButton>
-        </RouterLink>
-        <RouterLink to="/search">
-          <AppButton variant="outline" size="lg">আরও জানুন</AppButton>
-        </RouterLink>
-      </div>
-    </section>
-
     <section class="sticky top-16 z-30 rounded-3xl border border-gray-100 bg-white p-4 shadow-sm">
       <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
         <div class="flex-1 overflow-x-auto">
@@ -24,7 +9,7 @@
               :class="selectedCategory === '' ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-green-50'"
               @click="selectedCategory = ''"
             >
-              সব
+              All
             </button>
             <button
               v-for="category in categoriesStore.categories"
@@ -37,12 +22,6 @@
             </button>
           </div>
         </div>
-
-        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:w-[560px]">
-          <AppSelect v-model="selectedSeat" :options="seatOptions" placeholder="আসন" />
-          <AppSelect v-model="selectedParty" :options="partyOptions" placeholder="দল" />
-          <AppSelect v-model="sortBy" :options="sortOptions" placeholder="সাজান" />
-        </div>
       </div>
     </section>
 
@@ -54,8 +33,8 @@
           class="transition duration-200 hover:-translate-y-0.5 hover:shadow-soft"
         >
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <AppCategoryBadge :name="getCategory(post.categoryId)?.name || 'অন্যান্য'" :category-color="getCategory(post.categoryId)?.color || ''" />
-            <AppBadge v-if="post.isVerified" variant="success">যাচাইকৃত</AppBadge>
+            <AppCategoryBadge :name="getCategory(post.categoryId)?.name || 'Others'" :category-color="getCategory(post.categoryId)?.color || ''" />
+            <AppBadge v-if="post.isVerified" variant="success">Verified</AppBadge>
           </div>
 
           <RouterLink :to="`/post/${post.id}`" class="mt-3 block">
@@ -80,11 +59,11 @@
           <div class="mt-4 flex flex-wrap items-center gap-3">
             <AppVoteButton :count="post.votes" :active="postsStore.votedPostIds.includes(post.id)" @click="postsStore.upvotePost(post.id)" />
             <AppReactionPicker @react="(reaction) => postsStore.reactToPost(post.id, reaction)" />
-            <span class="text-sm text-gray-500">{{ post.commentsCount }} মন্তব্য</span>
+            <span class="text-sm text-gray-500">{{ post.commentsCount }} comments</span>
           </div>
 
           <div class="mt-4 flex items-center justify-between text-xs text-gray-500">
-            <span>{{ post.anonymous ? 'অজ্ঞাতনামা' : post.authorName }}</span>
+            <span>{{ post.anonymous ? 'Anonymous' : post.authorName }}</span>
             <span>{{ formatDate(post.createdAt) }}</span>
           </div>
         </AppCard>
@@ -92,7 +71,16 @@
 
       <aside class="space-y-4">
         <AppCard>
-          <h3 class="text-sm font-semibold text-gray-800">শীর্ষ সমস্যা (এই সপ্তাহ)</h3>
+          <h3 class="text-sm font-semibold text-gray-800">Feed Filters</h3>
+          <div class="mt-3 space-y-3">
+            <AppSelect v-model="selectedSeat" :options="seatOptions" placeholder="Seat" />
+            <AppSelect v-model="selectedParty" :options="partyOptions" placeholder="Party" />
+            <AppSelect v-model="sortBy" :options="sortOptions" placeholder="Latest" />
+          </div>
+        </AppCard>
+
+        <AppCard>
+          <h3 class="text-sm font-semibold text-gray-800">Top Issues (This Week)</h3>
           <ol class="mt-3 space-y-2">
             <li v-for="(post, index) in postsStore.topPosts" :key="post.id" class="flex gap-3 text-sm">
               <span class="font-semibold text-green-700">{{ index + 1 }}</span>
@@ -104,7 +92,7 @@
         </AppCard>
 
         <AppCard>
-          <h3 class="text-sm font-semibold text-gray-800">ক্যাটাগরি পরিসংখ্যান</h3>
+          <h3 class="text-sm font-semibold text-gray-800">Category Breakdown</h3>
           <div class="mt-3 space-y-2">
             <div
               v-for="category in categoriesStore.categories.slice(0, 6)"
@@ -118,7 +106,7 @@
         </AppCard>
 
         <AppCard>
-          <h3 class="text-sm font-semibold text-gray-800">সক্রিয় এলাকা</h3>
+          <h3 class="text-sm font-semibold text-gray-800">Most Active Locations</h3>
           <div class="mt-3 space-y-2">
             <div
               v-for="location in activeLocations"
@@ -126,7 +114,7 @@
               class="flex items-center justify-between rounded-2xl bg-gray-50 px-3 py-2 text-sm"
             >
               <span>{{ location.name }}</span>
-              <span class="text-gray-500">{{ location.count }} পোস্ট</span>
+              <span class="text-gray-500">{{ location.count }} posts</span>
             </div>
           </div>
         </AppCard>
@@ -139,7 +127,6 @@
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import AppBadge from '../../components/ui/AppBadge.vue'
-import AppButton from '../../components/ui/AppButton.vue'
 import AppCard from '../../components/ui/AppCard.vue'
 import AppCategoryBadge from '../../components/ui/AppCategoryBadge.vue'
 import AppLocationTag from '../../components/ui/AppLocationTag.vue'
@@ -164,9 +151,9 @@ const seatOptions = computed(() =>
 const partyOptions = computed(() => categoriesStore.parties.map((party) => ({ label: party.name, value: party.id })))
 
 const sortOptions = [
-  { label: 'সর্বাধিক ভোট', value: 'votes' },
-  { label: 'সাম্প্রতিক', value: 'latest' },
-  { label: 'সর্বাধিক আলোচনা', value: 'comments' },
+  { label: 'Most Voted', value: 'votes' },
+  { label: 'Latest', value: 'latest' },
+  { label: 'Most Discussed', value: 'comments' },
 ]
 
 const filteredPosts = computed(() => {
@@ -220,7 +207,7 @@ const seatLabel = (seatId: number, district: string) => {
 }
 
 const formatDate = (value: string) =>
-  new Date(value).toLocaleString('bn-BD', {
+  new Date(value).toLocaleString('en-US', {
     dateStyle: 'medium',
     timeStyle: 'short',
   })

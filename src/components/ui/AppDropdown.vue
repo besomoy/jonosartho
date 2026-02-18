@@ -35,7 +35,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  placeholder: 'নির্বাচন করুন',
+  placeholder: 'Select an option',
 })
 
 const emit = defineEmits<{

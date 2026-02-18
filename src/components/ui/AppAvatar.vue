@@ -34,7 +34,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const initials = computed(() => {
-  if (!props.name) return 'জন'
+  if (!props.name) return 'JS'
   return props.name
     .split(' ')
     .map((part) => part[0])

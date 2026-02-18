@@ -2,8 +2,8 @@
   <div class="space-y-6">
     <AppCard>
       <div class="mb-4 flex items-center justify-between">
-        <h1 class="text-xl font-semibold text-gray-900">ক্যাটাগরি ব্যবস্থাপনা</h1>
-        <AppButton @click="openCreate">নতুন ক্যাটাগরি</AppButton>
+        <h1 class="text-xl font-semibold text-gray-900">Category Management</h1>
+        <AppButton @click="openCreate">Add Category</AppButton>
       </div>
 
       <AppTable :columns="columns" :rows="categoriesStore.categories">
@@ -19,17 +19,17 @@
       </AppTable>
     </AppCard>
 
-    <AppModal :open="modalOpen" :title="editingId ? 'ক্যাটাগরি সম্পাদনা' : 'নতুন ক্যাটাগরি'" @close="closeModal">
+    <AppModal :open="modalOpen" :title="editingId ? 'Edit Category' : 'New Category'" @close="closeModal">
       <div class="grid gap-3">
-        <AppInput v-model="form.name" label="নাম" />
+        <AppInput v-model="form.name" label="Name" />
         <AppInput v-model="form.slug" label="Slug" />
-        <AppTextarea v-model="form.description" label="বর্ণনা" :rows="3" />
-        <AppInput v-model="form.icon" label="Icon নাম" placeholder="ShieldExclamationIcon" />
+        <AppTextarea v-model="form.description" label="Description" :rows="3" />
+        <AppInput v-model="form.icon" label="Icon Name" placeholder="ShieldExclamationIcon" />
         <AppInput v-model="form.color" label="Color Class" placeholder="bg-red-100 text-red-700" />
       </div>
       <template #footer>
-        <AppButton variant="outline" @click="closeModal">বাতিল</AppButton>
-        <AppButton @click="save">সংরক্ষণ</AppButton>
+        <AppButton variant="outline" @click="closeModal">Cancel</AppButton>
+        <AppButton @click="save">Save</AppButton>
       </template>
     </AppModal>
   </div>
@@ -49,7 +49,7 @@ import { useCategoriesStore } from '../../store/categories'
 const categoriesStore = useCategoriesStore()
 
 const columns = [
-  { key: 'name', label: 'নাম' },
+  { key: 'name', label: 'Name' },
   { key: 'slug', label: 'Slug' },
   { key: 'icon', label: 'Icon' },
   { key: 'color', label: 'Color' },

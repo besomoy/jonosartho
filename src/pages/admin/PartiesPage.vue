@@ -2,8 +2,8 @@
   <div class="space-y-6">
     <AppCard>
       <div class="mb-4 flex items-center justify-between">
-        <h1 class="text-xl font-semibold text-gray-900">রাজনৈতিক দল</h1>
-        <AppButton @click="openCreate">নতুন দল</AppButton>
+        <h1 class="text-xl font-semibold text-gray-900">Political Parties</h1>
+        <AppButton @click="openCreate">Add Party</AppButton>
       </div>
 
       <AppTable :columns="columns" :rows="categoriesStore.parties">
@@ -19,14 +19,14 @@
       </AppTable>
     </AppCard>
 
-    <AppModal :open="modalOpen" :title="editingId ? 'দল সম্পাদনা' : 'নতুন দল'" @close="closeModal">
+    <AppModal :open="modalOpen" :title="editingId ? 'Edit Party' : 'New Party'" @close="closeModal">
       <div class="grid gap-3">
-        <AppInput v-model="form.name" label="দলের নাম" />
+        <AppInput v-model="form.name" label="Party Name" />
         <AppInput v-model="form.color" label="Color Class" placeholder="bg-green-100 text-green-700" />
       </div>
       <template #footer>
-        <AppButton variant="outline" @click="closeModal">বাতিল</AppButton>
-        <AppButton @click="save">সংরক্ষণ</AppButton>
+        <AppButton variant="outline" @click="closeModal">Cancel</AppButton>
+        <AppButton @click="save">Save</AppButton>
       </template>
     </AppModal>
   </div>
@@ -45,7 +45,7 @@ import { useCategoriesStore } from '../../store/categories'
 const categoriesStore = useCategoriesStore()
 
 const columns = [
-  { key: 'name', label: 'দল' },
+  { key: 'name', label: 'Party' },
   { key: 'color', label: 'Color' },
   { key: 'actions', label: 'Actions' },
 ]

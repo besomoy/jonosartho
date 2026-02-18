@@ -13,12 +13,12 @@ export const useAdminStore = defineStore('admin', () => {
     const totalVotes = postsStore.posts.reduce((sum, post) => sum + post.votes, 0)
 
     return [
-      { label: 'মোট অভিযোগ', value: postsStore.posts.length, icon: 'DocumentTextIcon', trend: '+8%' },
-      { label: 'পেন্ডিং যাচাই', value: pending, icon: 'ClockIcon', trend: '+2%' },
-      { label: 'অনুমোদিত', value: approved, icon: 'CheckBadgeIcon', trend: '+5%' },
-      { label: 'প্রত্যাখ্যাত', value: rejected, icon: 'XCircleIcon', trend: '-1%' },
-      { label: 'সক্রিয় ব্যবহারকারী', value: mockUsers.filter((user) => user.status === 'active').length, icon: 'UsersIcon', trend: '+3%' },
-      { label: 'মোট ভোট', value: totalVotes, icon: 'HandThumbUpIcon', trend: '+12%' },
+      { label: 'Total Reports', value: postsStore.posts.length, icon: 'DocumentTextIcon', trend: '+8%' },
+      { label: 'Pending Verification', value: pending, icon: 'ClockIcon', trend: '+2%' },
+      { label: 'Approved', value: approved, icon: 'CheckBadgeIcon', trend: '+5%' },
+      { label: 'Rejected', value: rejected, icon: 'XCircleIcon', trend: '-1%' },
+      { label: 'Active Users', value: mockUsers.filter((user) => user.status === 'active').length, icon: 'UsersIcon', trend: '+3%' },
+      { label: 'Total Votes', value: totalVotes, icon: 'HandThumbUpIcon', trend: '+12%' },
     ]
   })
 

@@ -2,15 +2,15 @@
   <div v-if="post" class="space-y-6">
     <AppCard>
       <div class="flex flex-wrap items-center gap-2">
-        <AppCategoryBadge :name="category?.name || 'অন্যান্য'" :category-color="category?.color || ''" />
+        <AppCategoryBadge :name="category?.name || 'Others'" :category-color="category?.color || ''" />
         <AppLocationTag :label="seatLabel" />
         <AppBadge v-if="party" :custom-class="party.color">{{ party.name }}</AppBadge>
-        <AppBadge v-if="post.isVerified" variant="success">যাচাইকৃত</AppBadge>
+        <AppBadge v-if="post.isVerified" variant="success">Verified</AppBadge>
       </div>
 
       <h1 class="mt-4 text-3xl font-bold text-gray-900">{{ post.title }}</h1>
       <p class="mt-2 text-sm text-gray-500">
-        {{ post.anonymous ? 'অজ্ঞাতনামা' : post.authorName }} • {{ formatDate(post.createdAt) }}
+        {{ post.anonymous ? 'Anonymous' : post.authorName }} • {{ formatDate(post.createdAt) }}
       </p>
 
       <img
@@ -36,7 +36,7 @@
     </AppCard>
 
     <AppCard>
-      <h2 class="text-lg font-semibold text-gray-900">সূত্র</h2>
+      <h2 class="text-lg font-semibold text-gray-900">Sources</h2>
       <ul v-if="post.sources.length" class="mt-3 space-y-2 text-sm">
         <li v-for="source in post.sources" :key="source.id">
           <a class="text-green-700 hover:underline" :href="source.url" target="_blank" rel="noreferrer">
@@ -44,22 +44,22 @@
           </a>
         </li>
       </ul>
-      <p v-else class="mt-2 text-sm text-gray-500">এখনো কোনো সূত্র যোগ করা হয়নি।</p>
+      <p v-else class="mt-2 text-sm text-gray-500">No sources added yet.</p>
     </AppCard>
 
     <AppCard>
-      <h2 class="text-lg font-semibold text-gray-900">মন্তব্য ({{ post.commentsCount }})</h2>
+      <h2 class="text-lg font-semibold text-gray-900">Comments ({{ post.commentsCount }})</h2>
 
       <div class="mt-4 space-y-3 rounded-2xl bg-gray-50 p-4">
         <AppInput
           v-if="!auth.isLoggedIn"
           v-model="guestName"
-          label="আপনার নাম"
-          placeholder="অতিথি নাম লিখুন"
+          label="Your name"
+          placeholder="Enter guest name"
         />
-        <AppTextarea v-model="newComment" label="আপনার মন্তব্য" placeholder="এখানে মন্তব্য লিখুন" :rows="3" />
+        <AppTextarea v-model="newComment" label="Your comment" placeholder="Write your comment" :rows="3" />
         <div class="flex justify-end">
-          <AppButton size="sm" @click="addComment">মন্তব্য প্রকাশ করুন</AppButton>
+          <AppButton size="sm" @click="addComment">Post Comment</AppButton>
         </div>
       </div>
 
@@ -72,14 +72,14 @@
           <p class="mt-2 text-sm text-gray-700">{{ comment.content }}</p>
 
           <div class="mt-3 flex items-center gap-2">
-            <button class="text-xs text-green-700 hover:underline" @click="replyTargetId = comment.id">উত্তর দিন</button>
+            <button class="text-xs text-green-700 hover:underline" @click="replyTargetId = comment.id">Reply</button>
           </div>
 
           <div v-if="replyTargetId === comment.id" class="mt-3 space-y-2 rounded-xl bg-gray-50 p-3">
-            <AppTextarea v-model="replyText" placeholder="উত্তর লিখুন" :rows="2" />
+            <AppTextarea v-model="replyText" placeholder="Write a reply" :rows="2" />
             <div class="flex justify-end gap-2">
-              <AppButton size="sm" variant="ghost" @click="cancelReply">বাতিল</AppButton>
-              <AppButton size="sm" @click="addReply(comment.id)">উত্তর যোগ করুন</AppButton>
+              <AppButton size="sm" variant="ghost" @click="cancelReply">Cancel</AppButton>
+              <AppButton size="sm" @click="addReply(comment.id)">Add Reply</AppButton>
             </div>
           </div>
 
@@ -97,7 +97,7 @@
     </AppCard>
 
     <AppCard>
-      <h2 class="text-lg font-semibold text-gray-900">সম্পর্কিত পোস্ট</h2>
+      <h2 class="text-lg font-semibold text-gray-900">Related Posts</h2>
       <div class="mt-4 grid gap-3 md:grid-cols-3">
         <RouterLink
           v-for="related in relatedPosts"
@@ -113,7 +113,7 @@
   </div>
 
   <AppCard v-else>
-    <p class="text-center text-gray-500">পোস্টটি পাওয়া যায়নি।</p>
+    <p class="text-center text-gray-500">Post not found.</p>
   </AppCard>
 </template>
 
@@ -205,7 +205,7 @@ const addComment = () => {
 const addReply = (parentId: string) => {
   if (!post.value || !replyText.value.trim()) return
 
-  const author = auth.isLoggedIn ? auth.name : guestName.value.trim() || 'অতিথি'
+  const author = auth.isLoggedIn ? auth.name : guestName.value.trim() || 'Guest'
   postsStore.addComment({
     postId: post.value.id,
     content: replyText.value,
@@ -224,7 +224,7 @@ const cancelReply = () => {
 }
 
 const formatDate = (value: string) =>
-  new Date(value).toLocaleString('bn-BD', {
+  new Date(value).toLocaleString('en-US', {
     dateStyle: 'medium',
     timeStyle: 'short',
   })

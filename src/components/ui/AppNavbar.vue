@@ -3,7 +3,7 @@
     <div class="container flex h-16 items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <button class="rounded-xl p-2 text-gray-600 hover:bg-gray-100 lg:hidden" @click="$emit('toggleMenu')">☰</button>
-        <RouterLink to="/" class="text-2xl font-bold text-green-600">জনস্বার্থ</RouterLink>
+        <RouterLink to="/" class="text-2xl font-bold text-green-600">Jonosartho</RouterLink>
       </div>
 
       <div class="hidden flex-1 px-4 md:block">

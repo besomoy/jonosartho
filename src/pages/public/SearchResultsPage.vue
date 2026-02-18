@@ -1,25 +1,25 @@
 ﻿<template>
   <div class="space-y-6">
     <AppCard>
-      <AppSearchBar v-model="searchInput" placeholder="কী খুঁজতে চান?" @submit="applySearch" />
+      <AppSearchBar v-model="searchInput" placeholder="What are you looking for?" @submit="applySearch" />
     </AppCard>
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-[280px_1fr]">
       <aside class="space-y-4">
         <AppCard>
-          <h3 class="text-sm font-semibold text-gray-800">ফিল্টার</h3>
+          <h3 class="text-sm font-semibold text-gray-800">Filters</h3>
           <div class="mt-3 space-y-3">
-            <AppSelect v-model="selectedCategory" label="ক্যাটাগরি" :options="categoryOptions" />
-            <AppSelect v-model="selectedDistrict" label="স্থান" :options="districtOptions" />
-            <AppSelect v-model="selectedParty" label="দল" :options="partyOptions" />
-            <AppInput v-model="startDate" label="শুরুর তারিখ" type="date" />
-            <AppInput v-model="endDate" label="শেষ তারিখ" type="date" />
+            <AppSelect v-model="selectedCategory" label="Category" :options="categoryOptions" />
+            <AppSelect v-model="selectedDistrict" label="Location" :options="districtOptions" />
+            <AppSelect v-model="selectedParty" label="Party" :options="partyOptions" />
+            <AppInput v-model="startDate" label="Start Date" type="date" />
+            <AppInput v-model="endDate" label="End Date" type="date" />
           </div>
         </AppCard>
       </aside>
 
       <section>
-        <p class="mb-3 text-sm text-gray-500">মোট ফলাফল: {{ results.length }}</p>
+        <p class="mb-3 text-sm text-gray-500">Total results: {{ results.length }}</p>
 
         <div v-if="results.length" class="grid gap-4 sm:grid-cols-2">
           <AppCard v-for="post in results" :key="post.id" class="h-full">
@@ -29,7 +29,7 @@
             </RouterLink>
             <div class="mt-4 flex items-center justify-between text-xs text-gray-500">
               <span>{{ post.district }}</span>
-              <span>{{ post.votes }} ভোট</span>
+              <span>{{ post.votes }} votes</span>
             </div>
           </AppCard>
         </div>
@@ -37,8 +37,8 @@
         <AppCard v-else class="text-center">
           <div class="space-y-2 py-8">
             <p class="text-5xl">🔍</p>
-            <h3 class="text-xl font-semibold text-gray-800">কোনো ফলাফল পাওয়া যায়নি</h3>
-            <p class="text-sm text-gray-500">ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।</p>
+            <h3 class="text-xl font-semibold text-gray-800">No results found</h3>
+            <p class="text-sm text-gray-500">Try changing your filters and search keywords.</p>
           </div>
         </AppCard>
       </section>

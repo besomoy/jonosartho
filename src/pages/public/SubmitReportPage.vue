@@ -8,89 +8,89 @@
           class="rounded-full px-4 py-2 text-sm"
           :class="step >= index ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-600'"
         >
-          ধাপ {{ index }}
+          Step {{ index }}
         </span>
       </div>
     </AppCard>
 
     <AppCard v-if="step === 1" class="space-y-4">
-      <h2 class="text-xl font-semibold">ধাপ ১: প্রাথমিক তথ্য</h2>
-      <AppInput v-model="draft.title" label="শিরোনাম" placeholder="অভিযোগের শিরোনাম লিখুন" />
-      <AppTextarea v-model="draft.description" label="বিস্তারিত বিবরণ" placeholder="বিস্তারিত লিখুন" :rows="8" />
-      <AppSelect v-model="draft.categoryId" label="ক্যাটাগরি" :options="categoryOptions" />
+      <h2 class="text-xl font-semibold">Step 1: Basic Info</h2>
+      <AppInput v-model="draft.title" label="Title" placeholder="Write a clear report title" />
+      <AppTextarea v-model="draft.description" label="Detailed Description" placeholder="Describe the issue" :rows="8" />
+      <AppSelect v-model="draft.categoryId" label="Category" :options="categoryOptions" />
       <AppFileUpload v-model="draft.image" />
     </AppCard>
 
     <AppCard v-else-if="step === 2" class="space-y-4">
-      <h2 class="text-xl font-semibold">ধাপ ২: স্থান ও দল</h2>
+      <h2 class="text-xl font-semibold">Step 2: Location & Party</h2>
       <div class="grid gap-4 md:grid-cols-3">
-        <AppSelect v-model="draft.division" label="বিভাগ" :options="divisionOptions" />
-        <AppSelect v-model="draft.district" label="জেলা" :options="districtOptions" />
-        <AppSelect v-model="seatValue" label="সংসদীয় আসন" :options="seatOptions" />
+        <AppSelect v-model="draft.division" label="Division" :options="divisionOptions" />
+        <AppSelect v-model="draft.district" label="District" :options="districtOptions" />
+        <AppSelect v-model="seatValue" label="Parliament Seat" :options="seatOptions" />
       </div>
-      <AppInput v-model="draft.exactLocation" label="নির্দিষ্ট স্থান (ঐচ্ছিক)" placeholder="এলাকার নাম" />
-      <AppSelect v-model="draft.partyId" label="রাজনৈতিক দল (ঐচ্ছিক)" :options="partyOptions" />
-      <AppInput v-model="draft.involvedName" label="সম্পৃক্ত ব্যক্তি/প্রতিষ্ঠান (ঐচ্ছিক)" placeholder="নাম লিখুন" />
+      <AppInput v-model="draft.exactLocation" label="Exact Location (Optional)" placeholder="Area/landmark" />
+      <AppSelect v-model="draft.partyId" label="Political Party (Optional)" :options="partyOptions" />
+      <AppInput v-model="draft.involvedName" label="Person/Organization Involved (Optional)" placeholder="Name" />
     </AppCard>
 
     <AppCard v-else-if="step === 3" class="space-y-4">
-      <h2 class="text-xl font-semibold">ধাপ ৩: পরিচয়</h2>
+      <h2 class="text-xl font-semibold">Step 3: Identity</h2>
       <label class="flex items-center justify-between rounded-2xl border border-gray-200 px-4 py-3">
-        <span class="font-medium">আমার নাম প্রকাশ করুন</span>
+        <span class="font-medium">Publish my name</span>
         <input v-model="draft.publishName" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-green-600" />
       </label>
 
       <div v-if="auth.isLoggedIn" class="rounded-2xl bg-gray-50 p-4 text-sm text-gray-600">
-        বর্তমান লগইন ব্যবহারকারী: <span class="font-semibold text-gray-800">{{ auth.name }}</span>
+        Current signed-in user: <span class="font-semibold text-gray-800">{{ auth.name }}</span>
       </div>
 
       <div v-else class="grid gap-4 md:grid-cols-2">
-        <AppInput v-model="draft.guestName" label="আপনার নাম" placeholder="অতিথি নাম" />
-        <AppInput v-model="draft.guestContact" label="ফোন/ইমেইল (ঐচ্ছিক)" placeholder="যোগাযোগ" />
+        <AppInput v-model="draft.guestName" label="Your Name" placeholder="Guest name" />
+        <AppInput v-model="draft.guestContact" label="Phone/Email (Optional)" placeholder="Contact info" />
       </div>
     </AppCard>
 
     <AppCard v-else-if="step === 4" class="space-y-4">
-      <h2 class="text-xl font-semibold">রিভিউ</h2>
+      <h2 class="text-xl font-semibold">Review</h2>
       <div class="grid gap-4 md:grid-cols-2">
         <div class="rounded-2xl bg-gray-50 p-4">
-          <p class="text-xs text-gray-500">শিরোনাম</p>
+          <p class="text-xs text-gray-500">Title</p>
           <p class="mt-1 font-medium text-gray-800">{{ draft.title }}</p>
         </div>
         <div class="rounded-2xl bg-gray-50 p-4">
-          <p class="text-xs text-gray-500">ক্যাটাগরি</p>
+          <p class="text-xs text-gray-500">Category</p>
           <p class="mt-1 font-medium text-gray-800">{{ categoryName }}</p>
         </div>
         <div class="rounded-2xl bg-gray-50 p-4">
-          <p class="text-xs text-gray-500">বিভাগ/জেলা</p>
+          <p class="text-xs text-gray-500">Division / District</p>
           <p class="mt-1 font-medium text-gray-800">{{ draft.division }} / {{ draft.district }}</p>
         </div>
         <div class="rounded-2xl bg-gray-50 p-4">
-          <p class="text-xs text-gray-500">আসন</p>
+          <p class="text-xs text-gray-500">Seat</p>
           <p class="mt-1 font-medium text-gray-800">{{ seatName }}</p>
         </div>
       </div>
       <div class="rounded-2xl bg-gray-50 p-4">
-        <p class="text-xs text-gray-500">বিবরণ</p>
+        <p class="text-xs text-gray-500">Description</p>
         <p class="mt-2 whitespace-pre-line text-gray-700">{{ draft.description }}</p>
       </div>
       <AppButton block @click="submitReport">Confirm & Submit</AppButton>
     </AppCard>
 
     <AppCard v-else class="text-center">
-      <h2 class="text-2xl font-bold text-green-700">আপনার অভিযোগ জমা হয়েছে। প্রশাসক যাচাই করার পর প্রকাশিত হবে।</h2>
+      <h2 class="text-2xl font-bold text-green-700">Your report has been submitted. It will be published after admin verification.</h2>
       <p class="mt-4 text-sm text-gray-600">Submission ID: <span class="font-semibold">{{ submissionId }}</span></p>
       <div class="mt-6 flex justify-center gap-3">
         <RouterLink to="/">
-          <AppButton variant="outline">হোমে ফিরে যান</AppButton>
+          <AppButton variant="outline">Back to Home</AppButton>
         </RouterLink>
-        <button class="rounded-2xl bg-green-600 px-4 py-2 text-sm text-white" @click="resetForm">নতুন অভিযোগ</button>
+        <button class="rounded-2xl bg-green-600 px-4 py-2 text-sm text-white" @click="resetForm">Submit Another</button>
       </div>
     </AppCard>
 
     <div v-if="step < 5" class="flex items-center justify-between">
-      <AppButton variant="ghost" :disabled="step === 1" @click="step -= 1">পূর্ববর্তী</AppButton>
-      <AppButton v-if="step < 4" @click="nextStep">পরবর্তী</AppButton>
+      <AppButton variant="ghost" :disabled="step === 1" @click="step -= 1">Previous</AppButton>
+      <AppButton v-if="step < 4" @click="nextStep">Next</AppButton>
     </div>
   </div>
 </template>
@@ -182,7 +182,7 @@ const nextStep = () => {
 }
 
 const submitReport = () => {
-  const author = auth.isLoggedIn ? auth.name : draft.guestName || 'অতিথি'
+  const author = auth.isLoggedIn ? auth.name : draft.guestName || 'Guest'
   const id = postsStore.submitPost(draft, author)
   submissionId.value = id
   step.value = 5

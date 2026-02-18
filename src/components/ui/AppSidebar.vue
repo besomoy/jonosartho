@@ -1,6 +1,6 @@
 ﻿<template>
   <aside class="h-full rounded-3xl border border-gray-100 bg-white p-4 shadow-sm">
-    <p class="mb-4 px-2 text-lg font-bold text-green-700">জনস্বার্থ</p>
+    <p class="mb-4 px-2 text-lg font-bold text-green-700">Jonosartho</p>
     <nav class="space-y-1">
       <template v-for="item in items" :key="item.action ? item.label : item.to">
         <RouterLink

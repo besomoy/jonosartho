@@ -2,13 +2,13 @@
   <div class="space-y-6">
     <AppCard>
       <div class="mb-4 flex items-center justify-between">
-        <h1 class="text-xl font-semibold text-gray-900">সংসদীয় আসন</h1>
-        <AppButton @click="openCreate">নতুন আসন</AppButton>
+        <h1 class="text-xl font-semibold text-gray-900">Parliament Seats</h1>
+        <AppButton @click="openCreate">Add Seat</AppButton>
       </div>
 
       <div class="mb-4 grid gap-3 md:grid-cols-[220px_1fr]">
-        <AppSelect v-model="divisionFilter" label="বিভাগ ফিল্টার" :options="divisionOptions" />
-        <AppInput v-model="searchText" label="অনুসন্ধান" placeholder="আসনের নাম লিখুন" />
+        <AppSelect v-model="divisionFilter" label="Division Filter" :options="divisionOptions" />
+        <AppInput v-model="searchText" label="Search" placeholder="Search by seat name" />
       </div>
 
       <AppTable :columns="columns" :rows="paginatedRows">
@@ -25,16 +25,16 @@
       </div>
     </AppCard>
 
-    <AppModal :open="modalOpen" :title="editingId ? 'আসন সম্পাদনা' : 'নতুন আসন'" @close="closeModal">
+    <AppModal :open="modalOpen" :title="editingId ? 'Edit Seat' : 'New Seat'" @close="closeModal">
       <div class="grid gap-3 md:grid-cols-2">
         <AppInput v-model="formSeatNumber" label="Seat Number" type="number" />
-        <AppInput v-model="form.name" label="আসনের নাম" />
-        <AppSelect v-model="form.division" label="বিভাগ" :options="divisionOptions.slice(1)" />
-        <AppInput v-model="form.district" label="জেলা" />
+        <AppInput v-model="form.name" label="Seat Name" />
+        <AppSelect v-model="form.division" label="Division" :options="divisionOptions.slice(1)" />
+        <AppInput v-model="form.district" label="District" />
       </div>
       <template #footer>
-        <AppButton variant="outline" @click="closeModal">বাতিল</AppButton>
-        <AppButton @click="save">সংরক্ষণ</AppButton>
+        <AppButton variant="outline" @click="closeModal">Cancel</AppButton>
+        <AppButton @click="save">Save</AppButton>
       </template>
     </AppModal>
   </div>
@@ -55,9 +55,9 @@ const categoriesStore = useCategoriesStore()
 
 const columns = [
   { key: 'seatNumber', label: 'Seat #' },
-  { key: 'name', label: 'নাম' },
-  { key: 'division', label: 'বিভাগ' },
-  { key: 'district', label: 'জেলা' },
+  { key: 'name', label: 'Name' },
+  { key: 'division', label: 'Division' },
+  { key: 'district', label: 'District' },
   { key: 'actions', label: 'Actions' },
 ]
 
@@ -86,7 +86,7 @@ const paginatedRows = computed(() => {
 })
 
 const divisionOptions = computed(() => [
-  { label: 'সব', value: 'all' },
+  { label: 'All', value: 'all' },
   ...categoriesStore.divisions.map((item) => ({ label: item, value: item })),
 ])
 

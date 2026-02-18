@@ -12,7 +12,7 @@
 
     <section class="grid gap-6 xl:grid-cols-2">
       <AppCard>
-        <h2 class="text-lg font-semibold text-gray-900">গত ৭ দিনের অভিযোগ প্রবণতা</h2>
+        <h2 class="text-lg font-semibold text-gray-900">Last 7 Days Submission Trend</h2>
         <div class="mt-5 flex items-end gap-2">
           <div
             v-for="(value, index) in adminStore.submissionTrend"
@@ -26,7 +26,7 @@
       </AppCard>
 
       <AppCard>
-        <h2 class="text-lg font-semibold text-gray-900">ক্যাটাগরি বিশ্লেষণ</h2>
+        <h2 class="text-lg font-semibold text-gray-900">Category Analytics</h2>
         <div class="mt-4 space-y-3">
           <div v-for="item in categoryBreakdown" :key="item.name">
             <div class="mb-1 flex items-center justify-between text-sm">
@@ -43,7 +43,7 @@
 
     <section class="grid gap-6 xl:grid-cols-2">
       <AppCard>
-        <h2 class="mb-4 text-lg font-semibold text-gray-900">সাম্প্রতিক পেন্ডিং পোস্ট</h2>
+        <h2 class="mb-4 text-lg font-semibold text-gray-900">Recent Pending Posts</h2>
         <AppTable :columns="pendingColumns" :rows="pendingRows">
           <template #cell-createdAt="{ value }">
             <span>{{ formatDate(value) }}</span>
@@ -52,11 +52,11 @@
       </AppCard>
 
       <AppCard>
-        <h2 class="text-lg font-semibold text-gray-900">সর্বাধিক ভোটপ্রাপ্ত ৫ পোস্ট</h2>
+        <h2 class="text-lg font-semibold text-gray-900">Top 5 Most Voted Posts</h2>
         <ol class="mt-4 space-y-3">
           <li v-for="(post, index) in adminStore.topVoted" :key="post.id" class="rounded-2xl bg-gray-50 p-3">
             <p class="text-sm font-semibold text-gray-800">{{ index + 1 }}. {{ post.title }}</p>
-            <p class="mt-1 text-xs text-gray-500">ভোট: {{ post.votes }}</p>
+            <p class="mt-1 text-xs text-gray-500">Votes: {{ post.votes }}</p>
           </li>
         </ol>
       </AppCard>
@@ -78,11 +78,11 @@ const categoriesStore = useCategoriesStore()
 const postsStore = usePostsStore()
 
 const pendingColumns = [
-  { key: 'id', label: 'আইডি' },
-  { key: 'title', label: 'শিরোনাম' },
-  { key: 'district', label: 'স্থান' },
-  { key: 'authorName', label: 'দাখিলকারী' },
-  { key: 'createdAt', label: 'তারিখ' },
+  { key: 'id', label: 'ID' },
+  { key: 'title', label: 'Title' },
+  { key: 'district', label: 'Location' },
+  { key: 'authorName', label: 'Submitted By' },
+  { key: 'createdAt', label: 'Date' },
 ]
 
 const pendingRows = computed(() => adminStore.pendingTable.slice(0, 6))
@@ -104,7 +104,7 @@ const categoryBreakdown = computed(() => {
 })
 
 const formatDate = (value: string) =>
-  new Date(value).toLocaleDateString('bn-BD', {
+  new Date(value).toLocaleDateString('en-US', {
     dateStyle: 'medium',
   })
 </script>

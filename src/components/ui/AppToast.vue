@@ -9,7 +9,7 @@
           <p class="font-semibold">{{ title }}</p>
           <p class="mt-1 text-xs opacity-90">{{ message }}</p>
         </div>
-        <button class="text-xs" @click="$emit('close')">বন্ধ</button>
+        <button class="text-xs" @click="$emit('close')">Close</button>
       </div>
     </div>
   </Transition>

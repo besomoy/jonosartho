@@ -7,7 +7,7 @@
       @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
     />
     <button class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-green-600 px-3 py-1.5 text-xs font-semibold text-white">
-      খুঁজুন
+      Search
     </button>
   </form>
 </template>
@@ -19,7 +19,7 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
-  placeholder: 'সমস্যা, ক্যাটাগরি বা স্থান লিখে অনুসন্ধান করুন',
+  placeholder: 'Search by issue, category, party, or location',
 })
 
 defineEmits<{

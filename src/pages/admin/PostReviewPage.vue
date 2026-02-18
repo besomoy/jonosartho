@@ -2,8 +2,8 @@
   <div class="space-y-6">
     <AppCard>
       <div class="mb-4 flex items-center justify-between">
-        <h1 class="text-xl font-semibold text-gray-900">পোস্ট পর্যালোচনা</h1>
-        <AppBadge variant="warning">পেন্ডিং: {{ rows.length }}</AppBadge>
+        <h1 class="text-xl font-semibold text-gray-900">Post Review</h1>
+        <AppBadge variant="warning">Pending: {{ rows.length }}</AppBadge>
       </div>
 
       <AppTable :columns="columns" :rows="rows">
@@ -18,52 +18,52 @@
         </template>
         <template #cell-actions="{ row }">
           <div class="flex flex-wrap gap-2">
-            <AppButton size="sm" variant="outline" @click="openView(row.id)">দেখুন</AppButton>
-            <AppButton size="sm" @click="openApprove(row.id)">অনুমোদন</AppButton>
-            <AppButton size="sm" variant="danger" @click="openReject(row.id)">প্রত্যাখ্যান</AppButton>
+            <AppButton size="sm" variant="outline" @click="openView(row.id)">View</AppButton>
+            <AppButton size="sm" @click="openApprove(row.id)">Approve</AppButton>
+            <AppButton size="sm" variant="danger" @click="openReject(row.id)">Reject</AppButton>
           </div>
         </template>
       </AppTable>
     </AppCard>
 
-    <AppModal :open="viewOpen" title="পোস্ট বিস্তারিত" @close="closeAll">
+    <AppModal :open="viewOpen" title="Post Details" @close="closeAll">
       <div v-if="selectedPost" class="space-y-3">
         <h3 class="text-lg font-semibold text-gray-900">{{ selectedPost.title }}</h3>
         <p class="text-sm text-gray-600">{{ selectedPost.description }}</p>
         <div class="flex flex-wrap gap-2 text-xs text-gray-500">
-          <span>ক্যাটাগরি: {{ categoryName(selectedPost.categoryId) }}</span>
-          <span>স্থান: {{ selectedPost.district }}</span>
-          <span>জমাদানকারী: {{ selectedPost.authorName }}</span>
+          <span>Category: {{ categoryName(selectedPost.categoryId) }}</span>
+          <span>Location: {{ selectedPost.district }}</span>
+          <span>Submitted by: {{ selectedPost.authorName }}</span>
         </div>
       </div>
     </AppModal>
 
-    <AppModal :open="approveOpen" title="পোস্ট অনুমোদন" @close="closeAll">
+    <AppModal :open="approveOpen" title="Approve Post" @close="closeAll">
       <div class="space-y-3">
-        <p class="text-sm text-gray-600">অনুমোদনের সাথে সূত্র লিংক যোগ করতে পারেন।</p>
+        <p class="text-sm text-gray-600">You can add source URLs before approving.</p>
         <div v-for="(_, index) in sourceInputs" :key="index">
           <AppInput
             :model-value="sourceInputs[index] ?? ''"
-            :label="`সূত্র URL ${index + 1}`"
+            :label="`Source URL ${index + 1}`"
             placeholder="https://"
             @update:model-value="(value) => updateSource(index, value)"
           />
         </div>
-        <button class="text-sm text-green-700 hover:underline" @click="sourceInputs.push('')">+ আরও যোগ করুন</button>
+        <button class="text-sm text-green-700 hover:underline" @click="sourceInputs.push('')">+ Add another source</button>
       </div>
       <template #footer>
-        <AppButton variant="outline" @click="closeAll">বাতিল</AppButton>
-        <AppButton @click="approveSelected">অনুমোদন</AppButton>
+        <AppButton variant="outline" @click="closeAll">Cancel</AppButton>
+        <AppButton @click="approveSelected">Approve</AppButton>
       </template>
     </AppModal>
 
-    <AppModal :open="rejectOpen" title="পোস্ট প্রত্যাখ্যান" @close="closeAll">
+    <AppModal :open="rejectOpen" title="Reject Post" @close="closeAll">
       <div class="space-y-3">
-        <AppTextarea v-model="rejectReason" label="প্রত্যাখ্যানের কারণ" placeholder="কারণ লিখুন" :rows="4" />
+        <AppTextarea v-model="rejectReason" label="Rejection Reason" placeholder="Write the reason" :rows="4" />
       </div>
       <template #footer>
-        <AppButton variant="outline" @click="closeAll">বাতিল</AppButton>
-        <AppButton variant="danger" @click="rejectSelected">প্রত্যাখ্যান</AppButton>
+        <AppButton variant="outline" @click="closeAll">Cancel</AppButton>
+        <AppButton variant="danger" @click="rejectSelected">Reject</AppButton>
       </template>
     </AppModal>
   </div>
@@ -86,12 +86,12 @@ const categoriesStore = useCategoriesStore()
 
 const columns = [
   { key: 'id', label: 'ID' },
-  { key: 'title', label: 'শিরোনাম' },
-  { key: 'categoryId', label: 'ক্যাটাগরি' },
-  { key: 'seatId', label: 'লোকেশন' },
-  { key: 'authorName', label: 'জমাদানকারী' },
-  { key: 'createdAt', label: 'তারিখ' },
-  { key: 'actions', label: 'অ্যাকশন' },
+  { key: 'title', label: 'Title' },
+  { key: 'categoryId', label: 'Category' },
+  { key: 'seatId', label: 'Location' },
+  { key: 'authorName', label: 'Submitted By' },
+  { key: 'createdAt', label: 'Date' },
+  { key: 'actions', label: 'Actions' },
 ]
 
 const rows = computed(() => postsStore.pendingPosts)
@@ -159,7 +159,7 @@ const categoryColor = (id?: string) => categoriesStore.categories.find((item) =>
 const seatName = (id: number) => categoriesStore.seats.find((item) => item.id === id)?.name || '-'
 
 const formatDate = (value: string) =>
-  new Date(value).toLocaleDateString('bn-BD', {
+  new Date(value).toLocaleDateString('en-US', {
     dateStyle: 'medium',
   })
 </script>

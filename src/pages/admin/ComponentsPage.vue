@@ -1,9 +1,9 @@
 ﻿<template>
   <div class="space-y-6">
-    <h1 class="text-2xl font-bold text-gray-900">কম্পোনেন্ট লাইব্রেরি</h1>
+    <h1 class="text-2xl font-bold text-gray-900">Component Library</h1>
 
     <AppCard>
-      <SectionHeader title="বাটন" section-key="buttons" :open="openSections.buttons" @toggle="toggle('buttons')" />
+      <SectionHeader title="Buttons" section-key="buttons" :open="openSections.buttons" @toggle="toggle('buttons')" />
       <div class="mt-3 flex flex-wrap gap-2">
         <AppButton>Primary</AppButton>
         <AppButton variant="secondary">Secondary</AppButton>
@@ -17,42 +17,42 @@
     </AppCard>
 
     <AppCard>
-      <SectionHeader title="ইনপুট ফিল্ড" section-key="inputs" :open="openSections.inputs" @toggle="toggle('inputs')" />
+      <SectionHeader title="Inputs" section-key="inputs" :open="openSections.inputs" @toggle="toggle('inputs')" />
       <div class="mt-3 grid gap-3 md:grid-cols-2">
-        <AppInput v-model="demoInput" label="টেক্সট" placeholder="নাম লিখুন" />
-        <AppSelect v-model="demoSelect" label="সিলেক্ট" :options="selectOptions" />
-        <AppTextarea v-model="demoTextarea" label="টেক্সটএরিয়া" :rows="3" />
+        <AppInput v-model="demoInput" label="Text" placeholder="Type your name" />
+        <AppSelect v-model="demoSelect" label="Select" :options="selectOptions" />
+        <AppTextarea v-model="demoTextarea" label="Textarea" :rows="3" />
         <AppFileUpload v-model="demoImage" />
       </div>
-      <pre v-if="openSections.inputs" class="mt-3 rounded-2xl bg-gray-900 p-3 text-xs text-gray-100">&lt;AppInput v-model="value" label="নাম" /&gt;</pre>
+      <pre v-if="openSections.inputs" class="mt-3 rounded-2xl bg-gray-900 p-3 text-xs text-gray-100">&lt;AppInput v-model="value" label="Name" /&gt;</pre>
     </AppCard>
 
     <AppCard>
-      <SectionHeader title="ব্যাজ" section-key="badges" :open="openSections.badges" @toggle="toggle('badges')" />
+      <SectionHeader title="Badges" section-key="badges" :open="openSections.badges" @toggle="toggle('badges')" />
       <div class="mt-3 flex flex-wrap gap-2">
-        <AppBadge variant="success">অনুমোদিত</AppBadge>
-        <AppBadge variant="warning">পেন্ডিং</AppBadge>
-        <AppBadge variant="danger">প্রত্যাখ্যাত</AppBadge>
+        <AppBadge variant="success">Approved</AppBadge>
+        <AppBadge variant="warning">Pending</AppBadge>
+        <AppBadge variant="danger">Rejected</AppBadge>
         <AppCategoryBadge name="দুর্নীতি" category-color="bg-red-100 text-red-700" />
       </div>
       <pre v-if="openSections.badges" class="mt-3 rounded-2xl bg-gray-900 p-3 text-xs text-gray-100">&lt;AppBadge variant="success"&gt;Badge&lt;/AppBadge&gt;</pre>
     </AppCard>
 
     <AppCard>
-      <SectionHeader title="কার্ড" section-key="cards" :open="openSections.cards" @toggle="toggle('cards')" />
+      <SectionHeader title="Cards" section-key="cards" :open="openSections.cards" @toggle="toggle('cards')" />
       <div class="mt-3 grid gap-3 md:grid-cols-3">
-        <AppCard><p class="font-medium">Info Card</p><p class="text-sm text-gray-500">ছোট বিবরণ</p></AppCard>
-        <AppStatCard title="মোট অভিযোগ" :value="1520" subtitle="+10%" />
+        <AppCard><p class="font-medium">Info Card</p><p class="text-sm text-gray-500">Short info block</p></AppCard>
+        <AppStatCard title="Total Reports" :value="1520" subtitle="+10%" />
         <AppCard>
           <p class="font-semibold">Post Card</p>
-          <p class="mt-1 text-sm text-gray-500">সংক্ষিপ্ত পোস্ট কনটেন্ট</p>
+          <p class="mt-1 text-sm text-gray-500">Short post preview content</p>
         </AppCard>
       </div>
       <pre v-if="openSections.cards" class="mt-3 rounded-2xl bg-gray-900 p-3 text-xs text-gray-100">&lt;AppStatCard title="..." :value="100" /&gt;</pre>
     </AppCard>
 
     <AppCard>
-      <SectionHeader title="মডাল" section-key="modals" :open="openSections.modals" @toggle="toggle('modals')" />
+      <SectionHeader title="Modals" section-key="modals" :open="openSections.modals" @toggle="toggle('modals')" />
       <div class="mt-3 flex gap-2">
         <AppButton @click="modalOpen = true">Confirmation Modal</AppButton>
         <AppButton variant="outline" @click="formModalOpen = true">Form Modal</AppButton>
@@ -61,7 +61,7 @@
     </AppCard>
 
     <AppCard>
-      <SectionHeader title="টোস্ট" section-key="toasts" :open="openSections.toasts" @toggle="toggle('toasts')" />
+      <SectionHeader title="Toasts" section-key="toasts" :open="openSections.toasts" @toggle="toggle('toasts')" />
       <div class="mt-3 flex gap-2">
         <AppButton size="sm" @click="showToast('success')">Success</AppButton>
         <AppButton size="sm" variant="danger" @click="showToast('error')">Error</AppButton>
@@ -72,16 +72,16 @@
     </AppCard>
 
     <AppCard>
-      <SectionHeader title="ট্যাব" section-key="tabs" :open="openSections.tabs" @toggle="toggle('tabs')" />
+      <SectionHeader title="Tabs" section-key="tabs" :open="openSections.tabs" @toggle="toggle('tabs')" />
       <div class="mt-3 space-y-3">
         <AppTabs v-model="activeTab" :tabs="tabOptions" />
-        <p class="text-sm text-gray-500">বর্তমান ট্যাব: {{ activeTab }}</p>
+        <p class="text-sm text-gray-500">Current tab: {{ activeTab }}</p>
       </div>
       <pre v-if="openSections.tabs" class="mt-3 rounded-2xl bg-gray-900 p-3 text-xs text-gray-100">&lt;AppTabs v-model="activeTab" :tabs="tabs" /&gt;</pre>
     </AppCard>
 
     <AppCard>
-      <SectionHeader title="টেবিল + পেজিনেশন" section-key="table" :open="openSections.table" @toggle="toggle('table')" />
+      <SectionHeader title="Table + Pagination" section-key="table" :open="openSections.table" @toggle="toggle('table')" />
       <div class="mt-3 space-y-3">
         <AppTable :columns="tableColumns" :rows="tableRows" />
         <AppPagination v-model:current-page="page" :total-pages="6" />
@@ -90,38 +90,38 @@
     </AppCard>
 
     <AppCard>
-      <SectionHeader title="অ্যাভাটার" section-key="avatars" :open="openSections.avatars" @toggle="toggle('avatars')" />
+      <SectionHeader title="Avatars" section-key="avatars" :open="openSections.avatars" @toggle="toggle('avatars')" />
       <div class="mt-3 flex items-center gap-3">
-        <AppAvatar name="তাসনিম আরা" size="sm" />
-        <AppAvatar name="সুপার অ্যাডমিন" size="md" />
-        <AppAvatar name="জনস্বার্থ" size="lg" />
+        <AppAvatar name="Tasnim Ara" size="sm" />
+        <AppAvatar name="Super Admin" size="md" />
+        <AppAvatar name="Jonosartho" size="lg" />
       </div>
       <pre v-if="openSections.avatars" class="mt-3 rounded-2xl bg-gray-900 p-3 text-xs text-gray-100">&lt;AppAvatar name="..." /&gt;</pre>
     </AppCard>
 
     <AppCard>
-      <SectionHeader title="রিঅ্যাকশন" section-key="reactions" :open="openSections.reactions" @toggle="toggle('reactions')" />
+      <SectionHeader title="Reactions" section-key="reactions" :open="openSections.reactions" @toggle="toggle('reactions')" />
       <div class="mt-3 flex items-center gap-3">
         <AppVoteButton :count="123" />
         <AppReactionPicker @react="(value) => (lastReaction = value)" />
-        <p class="text-sm text-gray-500">সর্বশেষ: {{ lastReaction || 'নেই' }}</p>
+        <p class="text-sm text-gray-500">Latest: {{ lastReaction || 'None' }}</p>
       </div>
       <pre v-if="openSections.reactions" class="mt-3 rounded-2xl bg-gray-900 p-3 text-xs text-gray-100">&lt;AppReactionPicker @react="..." /&gt;</pre>
     </AppCard>
 
     <AppCard>
-      <SectionHeader title="ফর্ম উদাহরণ" section-key="form" :open="openSections.form" @toggle="toggle('form')" />
+      <SectionHeader title="Form Example" section-key="form" :open="openSections.form" @toggle="toggle('form')" />
       <div class="mt-3 grid gap-3 md:grid-cols-2">
-        <AppInput v-model="formSample.title" label="শিরোনাম" />
-        <AppSelect v-model="formSample.category" label="ক্যাটাগরি" :options="selectOptions" />
-        <AppTextarea v-model="formSample.description" label="বিবরণ" :rows="4" />
+        <AppInput v-model="formSample.title" label="Title" />
+        <AppSelect v-model="formSample.category" label="Category" :options="selectOptions" />
+        <AppTextarea v-model="formSample.description" label="Description" :rows="4" />
         <AppFileUpload v-model="formSample.image" />
       </div>
       <pre v-if="openSections.form" class="mt-3 rounded-2xl bg-gray-900 p-3 text-xs text-gray-100">&lt;SubmitReportForm /&gt; (preview)</pre>
     </AppCard>
 
     <AppModal :open="modalOpen" title="Confirmation Modal" @close="modalOpen = false">
-      <p class="text-sm text-gray-600">আপনি কি এই অ্যাকশনটি কনফার্ম করতে চান?</p>
+      <p class="text-sm text-gray-600">Are you sure you want to confirm this action?</p>
       <template #footer>
         <AppButton variant="outline" @click="modalOpen = false">Cancel</AppButton>
         <AppButton @click="modalOpen = false">Confirm</AppButton>
@@ -130,8 +130,8 @@
 
     <AppModal :open="formModalOpen" title="Form Modal" @close="formModalOpen = false">
       <div class="space-y-3">
-        <AppInput v-model="modalForm.name" label="নাম" />
-        <AppTextarea v-model="modalForm.note" label="নোট" :rows="3" />
+        <AppInput v-model="modalForm.name" label="Name" />
+        <AppTextarea v-model="modalForm.note" label="Note" :rows="3" />
       </div>
       <template #footer>
         <AppButton variant="outline" @click="formModalOpen = false">Cancel</AppButton>
@@ -219,16 +219,16 @@ const toast = reactive<{
 
 const showToast = (type: 'success' | 'error' | 'warning' | 'info') => {
   const labels = {
-    success: 'সফল',
-    error: 'ত্রুটি',
-    warning: 'সতর্কতা',
-    info: 'তথ্য',
+    success: 'Success',
+    error: 'Error',
+    warning: 'Warning',
+    info: 'Info',
   }
 
   toast.visible = true
   toast.type = type
   toast.title = labels[type]
-  toast.message = 'এটি একটি ডেমো টোস্ট মেসেজ'
+  toast.message = 'This is a demo toast message'
 
   setTimeout(() => {
     toast.visible = false
@@ -243,14 +243,14 @@ const tabOptions = [
 ]
 
 const tableColumns = [
-  { key: 'name', label: 'নাম' },
-  { key: 'status', label: 'স্ট্যাটাস' },
+  { key: 'name', label: 'Name' },
+  { key: 'status', label: 'Status' },
 ]
 
 const tableRows = [
-  { id: 1, name: 'রিপোর্ট ১', status: 'approved' },
-  { id: 2, name: 'রিপোর্ট ২', status: 'pending' },
-  { id: 3, name: 'রিপোর্ট ৩', status: 'rejected' },
+  { id: 1, name: 'Report 1', status: 'approved' },
+  { id: 2, name: 'Report 2', status: 'pending' },
+  { id: 3, name: 'Report 3', status: 'rejected' },
 ]
 
 const page = ref(1)

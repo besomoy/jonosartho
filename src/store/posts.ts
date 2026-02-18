@@ -98,7 +98,7 @@ export const usePostsStore = defineStore('posts', () => {
       id: `comment-${Date.now()}`,
       postId: payload.postId,
       parentId: payload.parentId,
-      author: payload.anonymous ? 'অজ্ঞাতনামা' : payload.author,
+      author: payload.anonymous ? 'Anonymous' : payload.author,
       content: payload.content,
       createdAt: new Date().toISOString(),
       anonymous: payload.anonymous,
@@ -134,7 +134,7 @@ export const usePostsStore = defineStore('posts', () => {
       status: 'pending',
       isVerified: false,
       anonymous: !payload.publishName,
-      authorName: payload.publishName ? authorName : 'অজ্ঞাতনামা',
+      authorName: payload.publishName ? authorName : 'Anonymous',
       createdAt: new Date().toISOString(),
       sources: [],
     }
@@ -194,7 +194,7 @@ export const usePostsStore = defineStore('posts', () => {
       if (action === 'approve') {
         approvePost(postId)
       } else {
-        rejectPost(postId, 'Bulk action দ্বারা প্রত্যাখ্যাত')
+        rejectPost(postId, 'Rejected by bulk action')
       }
     })
   }

@@ -803,22 +803,22 @@ export const mockComments: Comment[] = [
 export const mockSubmissionTrend = [18, 24, 21, 31, 29, 35, 42]
 
 export const reactionLabels = {
-  support: 'সমর্থন',
-  anger: 'ক্ষোভ',
-  sad: 'দুঃখজনক',
-  fear: 'ভয়ংকর',
-  solidarity: 'সংহতি',
+  support: 'Support',
+  anger: 'Anger',
+  sad: 'Sad',
+  fear: 'Fear',
+  solidarity: 'Solidarity',
 } as const
 
 export const quickLoginCredentials = {
   user: {
     email: 'user@demo.com',
     password: 'demo123',
-    name: 'ডেমো ব্যবহারকারী',
+    name: 'Demo User',
   },
   admin: {
     email: 'admin@demo.com',
     password: 'admin123',
-    name: 'সুপার অ্যাডমিন',
+    name: 'Super Admin',
   },
 }

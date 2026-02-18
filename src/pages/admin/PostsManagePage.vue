@@ -2,16 +2,16 @@
   <div class="space-y-6">
     <AppCard>
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-xl font-semibold text-gray-900">সকল পোস্ট</h1>
+        <h1 class="text-xl font-semibold text-gray-900">All Posts</h1>
         <div class="flex flex-wrap items-center gap-2">
-          <AppButton size="sm" @click="bulkApprove">বাল্ক অনুমোদন</AppButton>
-          <AppButton size="sm" variant="danger" @click="bulkReject">বাল্ক প্রত্যাখ্যান</AppButton>
+          <AppButton size="sm" @click="bulkApprove">Bulk Approve</AppButton>
+          <AppButton size="sm" variant="danger" @click="bulkReject">Bulk Reject</AppButton>
         </div>
       </div>
 
       <div class="mb-4 grid gap-3 md:grid-cols-[220px_1fr]">
-        <AppSelect v-model="statusFilter" :options="statusOptions" label="স্ট্যাটাস ফিল্টার" />
-        <AppInput v-model="searchText" label="শিরোনাম অনুসন্ধান" placeholder="পোস্ট শিরোনাম লিখুন" />
+        <AppSelect v-model="statusFilter" :options="statusOptions" label="Status Filter" />
+        <AppInput v-model="searchText" label="Title Search" placeholder="Search by post title" />
       </div>
 
       <AppTable :columns="columns" :rows="filteredPosts">
@@ -42,9 +42,9 @@
         <template #cell-actions="{ row }">
           <div class="flex flex-wrap gap-2">
             <AppButton v-if="editingId !== row.id" size="sm" variant="outline" @click="startEdit(row.id, row.title)">
-              সম্পাদনা
+              Edit
             </AppButton>
-            <AppButton v-else size="sm" @click="saveEdit(row.id)">সংরক্ষণ</AppButton>
+            <AppButton v-else size="sm" @click="saveEdit(row.id)">Save</AppButton>
 
             <AppButton
               v-if="row.status === 'pending'"
@@ -52,23 +52,23 @@
               variant="outline"
               @click="postsStore.approvePost(row.id)"
             >
-              অনুমোদন
+              Approve
             </AppButton>
             <AppButton
               v-if="row.status !== 'rejected'"
               size="sm"
               variant="danger"
-              @click="postsStore.rejectPost(row.id, 'ম্যানুয়াল প্রত্যাখ্যান')"
+              @click="postsStore.rejectPost(row.id, 'Rejected manually')"
             >
-              প্রত্যাখ্যান
+              Reject
             </AppButton>
-            <AppButton size="sm" variant="ghost" @click="openSourceModal(row.id)">সূত্র</AppButton>
+            <AppButton size="sm" variant="ghost" @click="openSourceModal(row.id)">Sources</AppButton>
           </div>
         </template>
       </AppTable>
     </AppCard>
 
-    <AppModal :open="sourceOpen" title="সূত্র ব্যবস্থাপনা" @close="closeSourceModal">
+    <AppModal :open="sourceOpen" title="Source Management" @close="closeSourceModal">
       <div v-if="currentPost" class="space-y-4">
         <p class="text-sm font-medium text-gray-800">{{ currentPost.title }}</p>
         <div class="space-y-2">
@@ -78,13 +78,13 @@
             class="flex items-center justify-between rounded-xl bg-gray-50 px-3 py-2 text-sm"
           >
             <a :href="source.url" target="_blank" class="line-clamp-1 text-green-700 hover:underline">{{ source.url }}</a>
-            <button class="text-red-600" @click="postsStore.removeSource(currentPost.id, source.id)">মুছুন</button>
+            <button class="text-red-600" @click="postsStore.removeSource(currentPost.id, source.id)">Delete</button>
           </div>
         </div>
 
         <div class="flex gap-2">
           <AppInput v-model="newSourceUrl" placeholder="https://" />
-          <AppButton size="sm" @click="addSource">যোগ করুন</AppButton>
+          <AppButton size="sm" @click="addSource">Add</AppButton>
         </div>
       </div>
     </AppModal>
@@ -117,18 +117,18 @@ const newSourceUrl = ref('')
 
 const columns = [
   { key: 'selection', label: '' },
-  { key: 'title', label: 'শিরোনাম' },
-  { key: 'status', label: 'স্ট্যাটাস' },
-  { key: 'votes', label: 'ভোট' },
-  { key: 'createdAt', label: 'তারিখ' },
-  { key: 'actions', label: 'অ্যাকশন' },
+  { key: 'title', label: 'Title' },
+  { key: 'status', label: 'Status' },
+  { key: 'votes', label: 'Votes' },
+  { key: 'createdAt', label: 'Date' },
+  { key: 'actions', label: 'Actions' },
 ]
 
 const statusOptions = [
-  { label: 'সব', value: 'all' },
-  { label: 'পেন্ডিং', value: 'pending' },
-  { label: 'অনুমোদিত', value: 'approved' },
-  { label: 'প্রত্যাখ্যাত', value: 'rejected' },
+  { label: 'All', value: 'all' },
+  { label: 'Pending', value: 'pending' },
+  { label: 'Approved', value: 'approved' },
+  { label: 'Rejected', value: 'rejected' },
 ]
 
 const filteredPosts = computed(() => {
@@ -200,7 +200,7 @@ const statusVariant = (status: string) => {
 }
 
 const formatDate = (value: string) =>
-  new Date(value).toLocaleDateString('bn-BD', {
+  new Date(value).toLocaleDateString('en-US', {
     dateStyle: 'medium',
   })
 </script>

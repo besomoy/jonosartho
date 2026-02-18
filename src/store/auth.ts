@@ -14,7 +14,7 @@ interface AuthState {
 
 const defaultState: AuthState = {
   role: 'guest',
-  name: 'অতিথি',
+  name: 'Guest',
   email: '',
   isLoggedIn: false,
 }
@@ -91,7 +91,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   const continueAsGuest = () => {
     role.value = 'guest'
-    name.value = 'অতিথি'
+    name.value = 'Guest'
     email.value = ''
     isLoggedIn.value = false
     persist()

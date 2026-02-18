@@ -5,9 +5,9 @@
     @dragover.prevent
   >
     <input ref="inputRef" type="file" accept="image/*" class="hidden" @change="onChange" />
-    <p class="text-sm font-medium text-gray-700">ছবি ড্র্যাগ করুন বা</p>
+    <p class="text-sm font-medium text-gray-700">Drag an image or</p>
     <button type="button" class="mt-2 rounded-xl bg-green-600 px-3 py-2 text-sm text-white" @click="inputRef?.click()">
-      ফাইল নির্বাচন
+      Choose file
     </button>
     <div v-if="modelValue" class="mt-4">
       <img :src="modelValue" alt="preview" class="mx-auto h-40 w-full max-w-sm rounded-2xl object-cover" />

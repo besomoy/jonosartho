@@ -5,15 +5,15 @@
       :disabled="currentPage <= 1"
       @click="emit('update:currentPage', currentPage - 1)"
     >
-      পূর্ববর্তী
+      Previous
     </button>
-    <p class="text-sm text-gray-600">পৃষ্ঠা {{ currentPage }} / {{ totalPages }}</p>
+    <p class="text-sm text-gray-600">Page {{ currentPage }} / {{ totalPages }}</p>
     <button
       class="rounded-xl border border-gray-200 px-3 py-1.5 text-sm text-gray-700 disabled:opacity-50"
       :disabled="currentPage >= totalPages"
       @click="emit('update:currentPage', currentPage + 1)"
     >
-      পরবর্তী
+      Next
     </button>
   </div>
 </template>

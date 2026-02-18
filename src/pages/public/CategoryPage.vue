@@ -3,7 +3,7 @@
     <section class="rounded-3xl border border-gray-100 bg-white p-8 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p class="text-sm text-gray-500">ক্যাটাগরি</p>
+          <p class="text-sm text-gray-500">Category</p>
           <h1 class="mt-1 text-3xl font-bold text-gray-900">{{ category.name }}</h1>
           <p class="mt-2 text-gray-600">{{ category.description }}</p>
         </div>
@@ -11,9 +11,9 @@
       </div>
 
       <div class="mt-6 grid gap-3 md:grid-cols-3">
-        <AppStatCard title="মোট অভিযোগ" :value="posts.length" />
-        <AppStatCard title="যাচাইকৃত" :value="verifiedCount" />
-        <AppStatCard title="শীর্ষ এলাকা" :value="topLocation" />
+        <AppStatCard title="Total Reports" :value="posts.length" />
+        <AppStatCard title="Verified" :value="verifiedCount" />
+        <AppStatCard title="Top Location" :value="topLocation" />
       </div>
     </section>
 
@@ -26,15 +26,15 @@
 
         <div class="mt-4 flex flex-wrap items-center gap-2">
           <AppLocationTag :label="`${seatName(post.seatId)}, ${post.district}`" />
-          <AppBadge v-if="post.isVerified" variant="success">যাচাইকৃত</AppBadge>
-          <AppBadge variant="info">{{ post.votes }} ভোট</AppBadge>
+          <AppBadge v-if="post.isVerified" variant="success">Verified</AppBadge>
+          <AppBadge variant="info">{{ post.votes }} votes</AppBadge>
         </div>
       </AppCard>
     </section>
   </div>
 
   <AppCard v-else>
-    <p class="text-center text-gray-500">ক্যাটাগরি পাওয়া যায়নি।</p>
+    <p class="text-center text-gray-500">Category not found.</p>
   </AppCard>
 </template>
 
@@ -73,5 +73,5 @@ const topLocation = computed(() => {
   return first?.[0] ?? '-'
 })
 
-const seatName = (id: number) => categoriesStore.seats.find((item) => item.id === id)?.name || 'আসন'
+const seatName = (id: number) => categoriesStore.seats.find((item) => item.id === id)?.name || 'Seat'
 </script>
